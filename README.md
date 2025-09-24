@@ -37,14 +37,16 @@ Go to AWS EC2 Console → **Launch Instance**
    ssh -i my-key.pem ubuntu@EC2_PUBLIC_DNS
 
 
-## Install and Test Docker ```bash
-   sudo apt update && sudo apt upgrade -y
-   sudo apt install -y docker.io
-   sudo systemctl enable docker
-   sudo usermod -aG docker ubuntu
-   docker run --rm hello-world
+## Install and Test Docker 
+```bash
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y docker.io
+sudo systemctl enable docker
+sudo usermod -aG docker ubuntu
+docker run --rm hello-world
 
-## Install Jenkins ```bash
+## Install Jenkins 
+```bash
    sudo apt install -y openjdk-17-jre
    curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | sudo tee /usr/share/keyrings/jenkins-keyring.asc
    echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] https://pkg.jenkins.io/debian-stable binary/ | sudo tee /etc/apt/sources.list.d/jenkins.list
@@ -54,20 +56,24 @@ Go to AWS EC2 Console → **Launch Instance**
    sudo systemctl start jenkins
 
 
-## Access & setup Jenkins ```bash
+## Access & setup Jenkins 
+```bash
    http://<EC2_PUBLIC_DNS>:8080
    sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 
-## Access Docker ```bash
+## Access Docker 
+```bash
    http://<EC2_PUBLIC_DNS>:8081
    
 
-## Create my-app Project Folder  ```bash
+## Create my-app Project Folder  
+```bash
    mkdir ~/my-app && cd ~/my-app
 
 
 
-## Initialize Git and Push to GitHub ```bash
+## Initialize Git and Push to GitHub 
+```bash
    sudo apt install -y git
    git config --global user.name "Your Name"
    git config --global user.email "your-email@example.com"
@@ -83,11 +89,13 @@ Go to AWS EC2 Console → **Launch Instance**
 
 Use a GitHub Personal Access Token (PAT) when prompted for password.
 
-## Fix Docker Permission Issue  ```bash
+## Fix Docker Permission Issue  
+```bash
    sudo usermod -aG docker jenkins
    sudo systemctl restart jenkins
 
-## Check Docker access as Jenkins ```bash
+## Check Docker access as Jenkins 
+```bash
    sudo su - jenkins
    docker ps
    exit
